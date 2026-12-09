@@ -1,0 +1,8 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -s Package.swift && grep -q "https://api.malibu.tech/v1" Sources/MalibuSwift/MalibuClient.swift
